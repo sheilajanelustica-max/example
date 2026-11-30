@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="img/Logo.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>LUSTICA</title>
+    <style>
+        /* Added for the combined page: only the selected section is shown */
+        .page { display: none; }
+        .page.active { display: block; }
+    </style>
+</head>
+<body class="Lbody">
+
+    <!-- ===== NAVIGATION (shared by all sections) ===== -->
+    <header>
+        <nav>
+            <div class="main">
+                <div><a href="#home" data-page="home">HOME</a></div>
+                <div><a href="#project" data-page="project">PROJECT</a></div>
+                <div><a href="#certificate" data-page="certificate">CERTIFICATE</a></div>
+                <div><a href="#contact" data-page="contact">CONTACT</a></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ===== HOME (from index.html) ===== -->
+    <section id="home" class="page active">
+        <div class="profile">
+            <img src="img/profile.jpg" alt="Profile Image">
+        </div>
+        <div class="eyy">
+            <h1>Hi I'am <span><h2>Sheila Jane Lustica</h2></span></h1>
+            <span></span>
+            <p><h2 class="eyy">A fourth-year Bachelor of Science in Information Technology<br>
+                student of the School of Information and Communications Technology
+                (SICT), West Visayas State University – Lambunao Campus. <br>
+                <br> Throughout my academic journey, I have gained knowledge and basic skills in computer operations,
+                Microsoft Office applications, basic networking, and other areas of Information Technology. <br>
+                <br> I have also developed skills in communication, teamwork, and time management. I am responsible, hardworking, adaptable, and willing to learn new things.</h2></p>
+            <br>
+            <br>
+            <br>
+            <div class="project-btn-container">
+                <a href="#project" data-page="project" class="project-btn">CLICK MY PROJECT</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECT (from View.html) ===== -->
+    <section id="project" class="page">
+        <h1 class="lili">MY PROJECT</h1>
+        <div class="viewmain">
+            <div class="first">
+                <p>PERSONAL WEBSITE</p>
+                <img src="img/first.png" alt="">
+                <br>
+                <a href="https://splendorous-cranachan-9a2602.netlify.app/">OPEN PERSONAL WEB</a>
+            </div>
+            <br>
+            <div class="second">
+                <p>PROJECT HABBIES</p>
+                <img src="img/second.png" alt="">
+                <br>
+                <a href="https://gimenoactivityweb.netlify.app/">OPEN PROJECT</a>
+            </div>
+            <br>
+            <div class="therd">
+                <p>CAALCULATOR</p>
+                <img src="img/therd.png" alt="">
+                <br>
+                <a href="https://abiewebcalculator.netlify.app/">OPEN CALCULATOR</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CERTIFICATE (from about.html) ===== -->
+    <section id="certificate" class="page">
+        <div class="aboutA">
+            <h1>CERTIFICATE</h1>
+            <br>
+            <br>
+            <br>
+            <br>
+            <img src="img/certificate.png" alt="Certificate 1">
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <img src="img/second cer.png" alt="Certificate 2">
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT (from contact.html) ===== -->
+    <section id="contact" class="page">
+        <div class="contact">
+            <h1>Contact Information</h1>
+        </div>
+        <div class="icons">
+            <div class="icon-box">
+                <a href="https://www.facebook.com/" target="_blank" class="icon facebook">
+                    <i class="fab fa-facebook-f">F</i>
+                </a>
+                <div class="label">FaceBook</div>
+                <div>Sheila Jane Lustica</div>
+            </div>
+            <div class="icon-box">
+                <div class="icon">
+                    <i class="fa-solid fa-phone">#</i>
+                </div>
+                <div class="label">Phone No.</div>
+                <div>09120344314</div>
+            </div>
+            <div class="icon-box">
+                <div class="icon">
+                    <i class="fa-solid fa-envelope">@</i>
+                </div>
+                <div class="label">Email</div>
+                <div class="gmail">sheilajane.lustica@wvsu.edu.ph</div>
+            </div>
+            <div class="icon-box">
+                <div class="icon">
+                    <i class="fa-solid fa-envelope">IG</i>
+                </div>
+                <div class="label">Instagram</div>
+                <div class="IG">Sheila Jane Lustica</div>
+            </div>
+        </div>
+        <div class="floating-icon" style="color: #1877f2">
+            <i class="fa-brands fa-facebook"></i>
+        </div>
+        <div class="floating-icon" style="color: #e1306c">
+            <i class="fa-brands fa-instagram"></i>
+        </div>
+        <div class="floating-icon" style="color: #135084">
+            <i class="fa-brands fa-tiktok"></i>
+        </div>
+        <div class="floating-icon" style="color: #1da1f2">
+            <i class="fa-brands fa-twitter"></i>
+        </div>
+    </section>
+
+    <script>
+        // Show the section that matches the link/hash (home, project, certificate, contact)
+        function showPage(name) {
+            var valid = ["home", "project", "certificate", "contact"];
+            if (valid.indexOf(name) === -1) name = "home";
+            var pages = document.querySelectorAll(".page");
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove("active");
+            }
+            document.getElementById(name).classList.add("active");
+            window.scrollTo(0, 0);
+        }
+
+        window.addEventListener("hashchange", function () {
+            showPage(location.hash.replace("#", ""));
+        });
+
+        showPage(location.hash.replace("#", ""));
+    </script>
+</body>
+</html>
